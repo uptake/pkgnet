@@ -61,21 +61,10 @@ jobs:
           r-version: ${{ matrix.r-version }}
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
       # Windows skips LaTeX and the PDF manual: 'tlmgr install' hangs there
-      # while unpacking any package. Ubuntu and macOS still build the manual.
+      # while unpacking any package. Ubuntu and macOS still build the manual,
+      # and the stock TinyTeX bundle is enough for it there.
       - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         if: runner.os != 'Windows'
-      # the TinyTeX bundle is too minimal for '--as-cran' to build the PDF
-      # manual, so pull in the extra LaTeX packages Rd2pdf needs. Without
-      # collection-fontsrecommended, the retry that R CMD check makes with
-      # R_RD4PDF=times cannot find the Courier metrics (pcrr8t.tfm).
-      - name: Install additional LaTeX Packages
-        if: runner.os != 'Windows'
-        timeout-minutes: 10
-        run: |
-          tlmgr update --self
-          tlmgr update --all
-          tlmgr install titling framed inconsolata
-          tlmgr install collection-fontsrecommended
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           extra-packages: any::rcmdcheck, any::covr
