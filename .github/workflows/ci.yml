@@ -60,21 +60,21 @@ jobs:
         with:
           r-version: ${{ matrix.r-version }}
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      # Windows skips LaTeX and the PDF manual: 'tlmgr install' hangs there
+      # while unpacking any package. Ubuntu and macOS still build the manual.
       - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        if: runner.os != 'Windows'
       # the TinyTeX bundle is too minimal for '--as-cran' to build the PDF
       # manual, so pull in the extra LaTeX packages Rd2pdf needs. Without
       # collection-fontsrecommended, the retry that R CMD check makes with
       # R_RD4PDF=times cannot find the Courier metrics (pcrr8t.tfm).
-      # TEXLIVE_PREFETCH=0 disables tlmgr's aria2c prefetch path, which has
-      # been hanging indefinitely on Windows runners while unpacking 'titling'.
       - name: Install additional LaTeX Packages
+        if: runner.os != 'Windows'
         timeout-minutes: 10
-        env:
-          TEXLIVE_PREFETCH: "0"
         run: |
           tlmgr update --self
           tlmgr update --all
-          # tlmgr install titling framed inconsolata
+          tlmgr install titling framed inconsolata
           tlmgr install collection-fontsrecommended
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
@@ -82,7 +82,7 @@ jobs:
           needs: check
       - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
-          args: 'c("--as-cran")'
+          args: ${{ runner.os == 'Windows' && 'c("--as-cran", "--no-manual")' || 'c("--as-cran")' }}
           error-on: '"warning"'
           check-dir: '"check"'
           upload-results: '"true"'
