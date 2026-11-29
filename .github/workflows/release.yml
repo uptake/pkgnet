@@ -72,9 +72,15 @@ jobs:
         with:
           r-version: ${{ matrix.r-version }}
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      # Windows skips LaTeX and the PDF manual: 'tlmgr install' hangs there
+      # while unpacking any package. Ubuntu and macOS still build the manual.
       - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        if: runner.os != 'Windows'
       - run: tlmgr --version
+        if: runner.os != 'Windows'
       - name: Install additional LaTeX Packages
+        if: runner.os != 'Windows'
+        timeout-minutes: 10
         run: |
           tlmgr update --self
           tlmgr update --all
@@ -98,7 +104,7 @@ jobs:
           needs: check
       - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
-          args: 'c("--as-cran")'
+          args: ${{ runner.os == 'Windows' && 'c("--as-cran", "--no-manual")' || 'c("--as-cran")' }}
           error-on: '"warning"'
           check-dir: '"check"'
           upload-results: '"true"'
