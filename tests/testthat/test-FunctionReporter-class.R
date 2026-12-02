@@ -126,6 +126,64 @@ test_that('FunctionReporter works end-to-end for typical use', {
     )
 })
 
+# covr builds an empty result's "functions" column as numeric(0),
+# which used to break the node join (#368)
+test_that('FunctionReporter skips coverage cleanly when covr returns no results', {
+
+    testthat::local_mocked_bindings(
+        package_coverage = function(...) {
+            structure(
+                list()
+                , class = "coverage"
+                , package = list(package = "baseballstats")
+            )
+        }
+        , .package = "covr"
+    )
+
+    testObj <- FunctionReporter$new()
+    testObj$set_package(
+        pkg_name = "baseballstats"
+        , pkg_path = system.file(
+            "baseballstats"
+            , package = "pkgnet"
+            , lib.loc = Sys.getenv('PKGNET_TEST_LIB')
+        )
+    )
+
+    expect_warning(
+        testObj$calculate_default_measures()
+        , regexp = "covr returned no coverage results for baseballstats"
+    )
+    expect_false("coverageRatio" %in% names(testObj$nodes))
+    expect_null(testObj$network_measures[['packageTestCoverage.mean']])
+    expect_true(
+        all(testObj$pkg_graph$default_node_measures %in% names(testObj$nodes))
+    )
+})
+
+test_that('update_nodes joins when the node column of new columns is not character', {
+
+    testObj <- FunctionReporter$new()
+    testObj$set_package(pkg_name = "baseballstats")
+    nodeNames <- testObj$nodes[, node]
+
+    newColsDT <- data.table::data.table(
+        node = factor(nodeNames[1])
+        , newCol = 1
+    )
+    testObj$.__enclos_env__$private$update_nodes(newColsDT)
+    expect_identical(
+        object = testObj$nodes[node == nodeNames[1], newCol]
+        , expected = 1
+    )
+    expect_true(all(is.na(testObj$nodes[node != nodeNames[1], newCol])))
+
+    emptyDT <- data.table::data.table(node = numeric(0), emptyCol = numeric(0))
+    expect_silent(testObj$.__enclos_env__$private$update_nodes(emptyDT))
+    expect_true(all(is.na(testObj$nodes[, emptyCol])))
+})
+
 test_that('FunctionReporter can directly generate pkg_graph', {
     testObj <- FunctionReporter$new()$set_package("baseballstats")
     expect_true("AbstractGraph" %in% class(testObj$pkg_graph))
