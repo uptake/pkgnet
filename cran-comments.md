@@ -1,5 +1,10 @@
 # CRAN Submission History
 
+## v 0.7.0
+
+### Submission on November 29th, 2026
+This is a minor release that adds a new "Size by" option to network visualizations, improves `FunctionReporter` call detection, and includes several bug fixes. Please see `NEWS.md` for details.
+
 ## v 0.6.1
 
 ### Submission on August 30th, 2026

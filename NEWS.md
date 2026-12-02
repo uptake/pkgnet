@@ -1,4 +1,4 @@
-# development
+# pkgnet 0.7.0
 ## NEW FEATURES
 * Network visualizations now include a "Size by" dropdown that resizes nodes by any numeric metric in the nodes table, with node area proportional to the value. The default, "none", keeps the uniform node size. RIP Ed. (#169)
 
@@ -8,6 +8,7 @@
 ## BUGFIXES
 * Fixed runtime error when `FunctionReporter` parses a `do.call()` whose function argument is a string naming a non-syntactic function, such as `do.call("[<-", ...)`. (#335)
 * `FunctionReporter` now determines exported functions from the package namespace's export metadata via `getNamespaceExports()` instead of listing the attached `package:<pkg>` environment. Previously, running pkgnet after `devtools::load_all()` marked every function as exported. (#347 Thanks @hughjonesd!)
+* `DirectedGraph` now computes `inCloseness` with `mode = "in"`; previously it used `mode = "out"`, making it identical to `outCloseness`. `graphInCloseness` is corrected as well. (#364 Thanks @chenyangsu!)
 
 # pkgnet 0.6.1
 ## NEW FEATURES
