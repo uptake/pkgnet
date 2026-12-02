@@ -23,7 +23,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">pkgnet</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.6.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.7.0</span>
       </span>
     </div>
 
@@ -64,11 +64,31 @@
   <div class="col-md-9 contents">
     <div class="page-header">
       <h1 data-toc-skip>Changelog <small></small></h1>
-      <small>Source: <a href="https://github.com/uptake/pkgnet/blob/ci/fix-website-docs-push/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/uptake/pkgnet/blob/v0.7.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.6.1" id="pkgnet-061">pkgnet 0.6.1<a class="anchor" aria-label="anchor" href="#pkgnet-061"></a></h2>
+<h2 class="page-header" data-toc-text="0.7.0" id="pkgnet-070">pkgnet 0.7.0<small>2026-11-29</small><a class="anchor" aria-label="anchor" href="#pkgnet-070"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-7-0">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-0-7-0"></a></h3>
+<ul><li>Network visualizations now include a “Size by” dropdown that resizes nodes by any numeric metric in the nodes table, with node area proportional to the value. The default, “none”, keeps the uniform node size. RIP Ed. (<a href="https://github.com/uptake/pkgnet/issues/169" class="external-link">#169</a>)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-0-7-0">CHANGES<a class="anchor" aria-label="anchor" href="#changes-0-7-0"></a></h3>
+<ul><li>
+<code>FunctionReporter</code> now detects function calls made in default argument values (e.g. <code>function(x, y = helper(x))</code>), for both regular functions and R6 methods. Previously only the function body was parsed, so these dependencies were missing from the network. (<a href="https://github.com/uptake/pkgnet/issues/304" class="external-link">#304</a>)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bugfixes-0-7-0">BUGFIXES<a class="anchor" aria-label="anchor" href="#bugfixes-0-7-0"></a></h3>
+<ul><li>Fixed runtime error when <code>FunctionReporter</code> parses a <code><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call()</a></code> whose function argument is a string naming a non-syntactic function, such as <code>do.call("[&lt;-", ...)</code>. (<a href="https://github.com/uptake/pkgnet/issues/335" class="external-link">#335</a>)</li>
+<li>
+<code>FunctionReporter</code> now determines exported functions from the package namespace’s export metadata via <code><a href="https://rdrr.io/r/base/ns-reflect.html" class="external-link">getNamespaceExports()</a></code> instead of listing the attached <code>package:&lt;pkg&gt;</code> environment. Previously, running pkgnet after <code>devtools::load_all()</code> marked every function as exported. (<a href="https://github.com/uptake/pkgnet/issues/347" class="external-link">#347</a> Thanks <a href="https://github.com/hughjonesd" class="external-link">@hughjonesd</a>!)</li>
+<li>
+<code>DirectedGraph</code> now computes <code>inCloseness</code> with <code>mode = "in"</code>; previously it used <code>mode = "out"</code>, making it identical to <code>outCloseness</code>. <code>graphInCloseness</code> is corrected as well. (<a href="https://github.com/uptake/pkgnet/issues/364" class="external-link">#364</a> Thanks <a href="https://github.com/chenyangsu" class="external-link">@chenyangsu</a>!)</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.6.1" id="pkgnet-061">pkgnet 0.6.1<small>2026-08-31</small><a class="anchor" aria-label="anchor" href="#pkgnet-061"></a></h2>
 <div class="section level3">
 <h3 id="new-features-0-6-1">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-0-6-1"></a></h3>
 </div>
