@@ -54,7 +54,7 @@ cat(paste0(paste(reportSections, collapse = '\n')))
 cat(sprintf("<sup>This report built with **pkgnet v%s**.</sup>", packageVersion('pkgnet')))
 ```
 
-<sup>[**pkgnet**](https://uptakeopensource.github.io/pkgnet/) is an open-source R package, copyright &copy; 2017-2019 Uptake, made available under the 3-Clause BSD License.</sup>
+<sup>[**pkgnet**](https://uptake.github.io/pkgnet/) is an open-source R package, copyright &copy; 2017-2026 Uptake, made available under the 3-Clause BSD License.</sup>
 
 ```{r echo = FALSE}
 pkgnet:::unsilence_logger()

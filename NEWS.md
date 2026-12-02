@@ -2,6 +2,7 @@
 ## NEW FEATURES
 
 ## CHANGES
+* Updated the copyright years in the package report footer and vignette template to 2017-2026.
 
 ## BUGFIXES
 
