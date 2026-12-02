@@ -164,13 +164,21 @@ FunctionReporter <- R6::R6Class(
                 attachNamespace(self$pkg_name)
             }
 
+            if (nrow(pkgCovDT) == 0) {
+                log_warn(sprintf(
+                    "covr returned no coverage results for %s. Skipping test coverage."
+                    , self$pkg_name
+                ))
+                return(invisible(NULL))
+            }
+
             pkgCovDT <- pkgCovDT[, .(coveredLines = sum(value > 0)
                                     , totalLines = .N
                                     , coverageRatio = sum(value > 0)/.N
                                     , meanCoveragePerLine = sum(value)/.N
                                     , filename = filename[1]
             )
-            , by = .(node = functions)]
+            , by = .(node = as.character(functions))]
 
             # Update Node with Coverage Info
             private$update_nodes(pkgCovDT)

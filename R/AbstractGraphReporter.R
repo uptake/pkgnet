@@ -239,6 +239,8 @@ AbstractGraphReporter <- R6::R6Class(
                 , anyDuplicated(newColsDT, by = 'node') == 0
             )
 
+            # Joins against character node names fail if the key column is another type
+            newColsDT[, node := as.character(node)]
             data.table::setkeyv(newColsDT, 'node')
 
             # Iterate through each column and assign to nodes data.table inplace

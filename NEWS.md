@@ -5,6 +5,7 @@
 * Updated the copyright years in the package report footer and vignette template to 2017-2026.
 
 ## BUGFIXES
+* Fixed `FunctionReporter` failing with `Incompatible join types: x.node (double) and i.V1 (character)` when test coverage is requested via `pkg_path` and covr returns no coverage results (e.g. for R6). Test coverage is now skipped with a warning in that case, and node columns are coerced to character before joining. (#368)
 
 # pkgnet 0.7.0
 ## NEW FEATURES
